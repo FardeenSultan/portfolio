@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio of Fardeen Sultan - Web Developer">
+    <title>Fardeen Sultan | Web Developer Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#22d3ee',   /* Cyan-400 (Electric Blue) */
+                        secondary: '#8b5cf6', /* Violet-500 (Neon Purple) */
+                        dark: '#0f172a',      /* Slate-900 */
+                        surface: '#1e293b',   /* Slate-800 */
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS -->
+    <style>
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Glassmorphism Utilities */
+        .glass {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-dark text-slate-300 antialiased selection:bg-primary selection:text-dark">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <span class="text-2xl font-bold text-white tracking-tighter">
+                        FS<span class="text-primary">.</span>
+                    </span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#about" class="hover:text-primary transition-colors px-3 py-2 rounded-md text-sm font-medium">About</a>
+                        <a href="#skills" class="hover:text-primary transition-colors px-3 py-2 rounded-md text-sm font-medium">Skills</a>
+                        <a href="#projects" class="hover:text-primary transition-colors px-3 py-2 rounded-md text-sm font-medium">Projects</a>
+                        <a href="#experience" class="hover:text-primary transition-colors px-3 py-2 rounded-md text-sm font-medium">Experience</a>
+                        <a href="#contact" class="px-5 py-2 rounded-full bg-gradient-to-r from-primary to-secondary text-white font-bold hover:opacity-90 transition-opacity text-sm shadow-lg shadow-primary/25">Hire Me</a>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="-mr-2 flex md:hidden">
+                    <button type="button" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="hidden md:hidden bg-dark border-b border-gray-800" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium hover:text-primary hover:bg-gray-800">About</a>
+                <a href="#skills" class="block px-3 py-2 rounded-md text-base font-medium hover:text-primary hover:bg-gray-800">Skills</a>
+                <a href="#projects" class="block px-3 py-2 rounded-md text-base font-medium hover:text-primary hover:bg-gray-800">Projects</a>
+                <a href="#experience" class="block px-3 py-2 rounded-md text-base font-medium hover:text-primary hover:bg-gray-800">Experience</a>
+                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-primary font-bold">Hire Me</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="about" class="relative min-h-screen flex items-center pt-16 overflow-hidden">
+        <!-- Background Blobs -->
+        <div class="absolute top-0 -left-4 w-72 h-72 bg-primary rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
+        <div class="absolute top-0 -right-4 w-72 h-72 bg-secondary rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
+        <div class="absolute -bottom-8 left-20 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-4000"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="flex flex-col-reverse md:flex-row items-center justify-between gap-12">
+                <!-- Text Content -->
+                <div class="w-full md:w-1/2 text-center md:text-left reveal active">
+                    <p class="text-primary font-medium tracking-wide mb-2 uppercase text-sm">Hello, I am</p>
+                    <h1 class="text-5xl md:text-7xl font-bold text-white mb-4 tracking-tight">
+                        Fardeen <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-blue-400 to-secondary">Sultan</span>
+                    </h1>
+                    <h2 class="text-2xl md:text-3xl font-semibold text-slate-400 mb-6">
+                        I build <span class="text-white border-b-2 border-primary">Web Experiences</span>.
+                    </h2>
+                    <p class="text-slate-400 text-lg mb-8 leading-relaxed max-w-lg mx-auto md:mx-0">
+                        A passionate <span class="text-primary">Web Developer</span> specializing in building responsive, high-performance, and scalable web applications using modern technologies.
+                    </p>
+                    <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+                        <a href="#projects" class="px-8 py-3 rounded-full bg-white text-dark font-bold hover:bg-gray-200 transition transform hover:-translate-y-1">View Work</a>
+                        <a href="mailto:email@example.com" class="px-8 py-3 rounded-full border border-slate-600 text-white font-medium hover:border-primary hover:text-primary transition transform hover:-translate-y-1">Contact Me</a>
+                    </div>
+                    
+                    <!-- Social Links -->
+                    <div class="mt-8 flex gap-6 justify-center md:justify-start text-2xl text-slate-400">
+                        <a href="https://github.com/FardeenSultan" class="hover:text-white transition-transform hover:scale-110"><i class="fab fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/fardeen-sultan-b0b479308/" class="hover:text-blue-400 transition-transform hover:scale-110"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="hover:text-sky-400 transition-transform hover:scale-110"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+
+                <!-- Profile Image -->
+                <div class="w-full md:w-1/2 flex justify-center reveal">
+                    <div class="relative w-64 h-64 md:w-80 md:h-80">
+                        <div class="absolute inset-0 bg-gradient-to-r from-primary to-secondary rounded-full blur opacity-50"></div>
+                        <!-- EDIT: Replace with your actual photo URL -->
+                        <img src="/photos/updated.jpeg" 
+                             alt="Fardeen Sultan" 
+                             class="relative w-full h-full object-cover rounded-full border-4 border-slate-800 shadow-2xl z-10">
+                        
+                        <!-- Floating Badge -->
+                        <div class="absolute -bottom-4 -right-4 glass px-4 py-2 rounded-xl flex items-center gap-3 z-20 animate-bounce">
+                            <div class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+                            <span class="text-sm font-semibold text-white">Open to Work</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- UPDATED: Skills Section with Icons & Names -->
+    <section id="skills" class="py-20 bg-dark relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Technical <span class="text-primary">Skills</span></h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full mb-6"></div>
+                <p class="text-slate-400 max-w-2xl mx-auto">
+                    I represent data in meaningful ways using this modern tech stack.
+                </p>
+            </div>
+
+            <!-- Skills Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 reveal">
+                
+                <!-- HTML5 -->
+                <div class="group relative p-6 rounded-2xl bg-surface/40 border border-white/5 hover:border-orange-500/50 transition-all duration-300 hover:-translate-y-2 hover:shadow-lg hover:shadow-orange-500/20 flex flex-col items-center justify-center gap-4 cursor-default">
+                    <i class="fab fa-html5 text-5xl text-orange-500 drop-shadow-lg group-hover:scale-110 transition-transform duration-300"></i>
+                    <span class="text-slate-300 font-semibold group-hover:text-white transition-colors">HTML5</span>
+                </div>
+
+                <!-- CSS3 -->
+                <div class="group relative p-6 rounded-2xl bg-surface/40 border border-white/5 hover:border-blue-500/50 transition-all duration-300 hover:-translate-y-2 hover:shadow-lg hover:shadow-blue-500/20 flex flex-col items-center justify-center gap-4 cursor-default">
+                    <i class="fab fa-css3-alt text-5xl text-blue-500 drop-shadow-lg group-hover:scale-110 transition-transform duration-300"></i>
+                    <span class="text-slate-300 font-semibold group-hover:text-white transition-colors">CSS3</span>
+                </div>
+
+                <!-- JavaScript -->
+                <div class="group relative p-6 rounded-2xl bg-surface/40 border border-white/5 hover:border-yellow-400/50 transition-all duration-300 hover:-translate-y-2 hover:shadow-lg hover:shadow-yellow-400/20 flex flex-col items-center justify-center gap-4 cursor-default">
+                    <i class="fab fa-js text-5xl text-yellow-400 drop-shadow-lg group-hover:scale-110 transition-transform duration-300"></i>
+                    <span class="text-slate-300 font-semibold group-hover:text-white transition-colors">JavaScript</span>
+                </div>
+
+                <!-- React -->
+                <div class="group relative p-6 rounded-2xl bg-surface/40 border border-white/5 hover:border-cyan-400/50 transition-all duration-300 hover:-translate-y-2 hover:shadow-lg hover:shadow-cyan-400/20 flex flex-col items-center justify-center gap-4 cursor-default">
+                    <i class="fab fa-react text-5xl text-cyan-400 drop-shadow-lg group-hover:scale-110 transition-transform duration-300 animate-[spin_10s_linear_infinite]"></i>
+                    <span class="text-slate-300 font-semibold group-hover:text-white transition-colors">React</span>
+                </div>
+
+                <!-- Tailwind -->
+                <div class="group relative p-6 rounded-2xl bg-surface/40 border border-white/5 hover:border-teal-400/50 transition-all duration-300 hover:-translate-y-2 hover:shadow-lg hover:shadow-teal-400/20 flex flex-col items-center justify-center gap-4 cursor-default">
+                    <i class="fas fa-wind text-5xl text-teal-400 drop-shadow-lg group-hover:scale-110 transition-transform duration-300"></i>
+                    <span class="text-slate-300 font-semibold group-hover:text-white transition-colors">Tailwind</span>
+                </div>
+
+                <!-- Git/GitHub -->
+                <div class="group relative p-6 rounded-2xl bg-surface/40 border border-white/5 hover:border-red-500/50 transition-all duration-300 hover:-translate-y-2 hover:shadow-lg hover:shadow-red-500/20 flex flex-col items-center justify-center gap-4 cursor-default">
+                    <i class="fab fa-git-alt text-5xl text-red-500 drop-shadow-lg group-hover:scale-110 transition-transform duration-300"></i>
+                    <span class="text-slate-300 font-semibold group-hover:text-white transition-colors">Git & GitHub</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-surface/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Featured <span class="text-primary">Projects</span></h2>
+                
+                <!-- Filters -->
+                <div class="flex flex-wrap justify-center gap-4 mt-8" id="portfolio-filters">
+                    <button class="filter-btn active px-4 py-2 rounded-full text-sm font-medium transition-all bg-primary text-dark" data-filter="all">All</button>
+                    <button class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all bg-slate-800 text-slate-400 hover:text-white border border-slate-700" data-filter="react">React</button>
+                    <button class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all bg-slate-800 text-slate-400 hover:text-white border border-slate-700" data-filter="tailwind">Tailwind</button>
+                    <button class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all bg-slate-800 text-slate-400 hover:text-white border border-slate-700" data-filter="js">JavaScript</button>
+                </div>
+            </div>
+
+            <!-- Projects Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Project 1 -->
+                <div class="project-card group reveal" data-category="react tailwind">
+                    <div class="glass-card rounded-xl overflow-hidden h-full flex flex-col hover:shadow-primary/20 transition-all duration-300 hover:-translate-y-2">
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1557821552-17105176677c?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="E-commerce Dashboard" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-dark/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center gap-4">
+                                <a href="#" class="w-10 h-10 rounded-full bg-white text-dark flex items-center justify-center hover:bg-primary transition"><i class="fab fa-github"></i></a>
+                                <a href="#" class="w-10 h-10 rounded-full bg-white text-dark flex items-center justify-center hover:bg-primary transition"><i class="fas fa-external-link-alt"></i></a>
+                            </div>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col">
+                            <div class="flex gap-2 mb-3">
+                                <span class="px-2 py-1 text-xs rounded bg-cyan-900/50 text-cyan-400 border border-cyan-800">React</span>
+                                <span class="px-2 py-1 text-xs rounded bg-purple-900/50 text-purple-400 border border-purple-800">Tailwind</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">E-commerce Dashboard</h3>
+                            <p class="text-slate-400 text-sm mb-4 flex-1">A responsive admin dashboard featuring real-time data visualization, dark mode, and order management.</p>
+                            <span class="text-xs text-slate-500 font-mono">Role: Frontend Dev</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card group reveal" data-category="js tailwind">
+                    <div class="glass-card rounded-xl overflow-hidden h-full flex flex-col hover:shadow-primary/20 transition-all duration-300 hover:-translate-y-2">
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Agency Landing Page" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-dark/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center gap-4">
+                                <a href="#" class="w-10 h-10 rounded-full bg-white text-dark flex items-center justify-center hover:bg-primary transition"><i class="fab fa-github"></i></a>
+                                <a href="#" class="w-10 h-10 rounded-full bg-white text-dark flex items-center justify-center hover:bg-primary transition"><i class="fas fa-external-link-alt"></i></a>
+                            </div>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col">
+                            <div class="flex gap-2 mb-3">
+                                <span class="px-2 py-1 text-xs rounded bg-yellow-900/50 text-yellow-400 border border-yellow-800">JS</span>
+                                <span class="px-2 py-1 text-xs rounded bg-purple-900/50 text-purple-400 border border-purple-800">Tailwind</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Agency Landing Page</h3>
+                            <p class="text-slate-400 text-sm mb-4 flex-1">High-conversion landing page with smooth scroll animations, optimized for SEO and speed.</p>
+                            <span class="text-xs text-slate-500 font-mono">Role: Web Developer</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card group reveal" data-category="react">
+                    <div class="glass-card rounded-xl overflow-hidden h-full flex flex-col hover:shadow-primary/20 transition-all duration-300 hover:-translate-y-2">
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Weather App" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-dark/80 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center gap-4">
+                                <a href="#" class="w-10 h-10 rounded-full bg-white text-dark flex items-center justify-center hover:bg-primary transition"><i class="fab fa-github"></i></a>
+                                <a href="#" class="w-10 h-10 rounded-full bg-white text-dark flex items-center justify-center hover:bg-primary transition"><i class="fas fa-external-link-alt"></i></a>
+                            </div>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col">
+                            <div class="flex gap-2 mb-3">
+                                <span class="px-2 py-1 text-xs rounded bg-cyan-900/50 text-cyan-400 border border-cyan-800">React</span>
+                                <span class="px-2 py-1 text-xs rounded bg-blue-900/50 text-blue-400 border border-blue-800">API</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Weather Tracker</h3>
+                            <p class="text-slate-400 text-sm mb-4 flex-1">Fetches live weather data using OpenWeatherMap API with dynamic background changes.</p>
+                            <span class="text-xs text-slate-500 font-mono">Role: Full Stack</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center">
+                <a href="https://github.com/FardeenSultan?tab=repositories" class="text-primary hover:text-white font-medium border-b border-primary pb-1 transition-colors">See more on GitHub <i class="fas fa-arrow-right ml-2"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience & Education (Timeline) -->
+    <section id="experience" class="py-20 bg-dark">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Education & <span class="text-secondary">Experience</span></h2>
+            </div>
+
+            <div class="relative border-l border-slate-700 ml-4 md:ml-6 space-y-12">
+                
+                <!-- Experience Item -->
+                <div class="relative pl-8 md:pl-12 reveal">
+                    <!-- Dot -->
+                    <div class="absolute -left-2 top-0 w-4 h-4 rounded-full bg-primary shadow-[0_0_10px_rgba(34,211,238,0.7)]"></div>
+                    
+                    <div class="glass-card p-6 rounded-xl hover:border-primary/50 transition duration-300">
+                        <span class="text-sm text-primary font-mono mb-2 block">2025 - Present (1 Year)</span>
+                        <h3 class="text-xl font-bold text-white">Web Developer</h3>
+                        <h4 class="text-slate-400 mb-4 font-medium">Freelance / Self-Employed</h4>
+                        <p class="text-slate-400 text-sm">
+                            Building responsive websites and web applications for various clients. Focusing on clean code, performance optimization, and modern UI/UX principles.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Training Item -->
+                <div class="relative pl-8 md:pl-12 reveal">
+                    <div class="absolute -left-2 top-0 w-4 h-4 rounded-full bg-secondary shadow-[0_0_10px_rgba(139,92,246,0.7)]"></div>
+                    
+                    <div class="glass-card p-6 rounded-xl hover:border-secondary/50 transition duration-300">
+                        <span class="text-sm text-secondary font-mono mb-2 block">2025</span>
+                        <h3 class="text-xl font-bold text-white">Web Development Training</h3>
+                        <h4 class="text-slate-400 mb-4 font-medium">Microtech IT Solution</h4>
+                        <p class="text-slate-400 text-sm">
+                            Completed comprehensive professional training covering HTML, CSS, JavaScript, and modern development workflows.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Education Item -->
+                <div class="relative pl-8 md:pl-12 reveal">
+                    <div class="absolute -left-2 top-0 w-4 h-4 rounded-full bg-slate-500"></div>
+                    
+                    <div class="glass-card p-6 rounded-xl hover:border-white/30 transition duration-300">
+                        <span class="text-sm text-slate-400 font-mono mb-2 block">2021 - 2025</span>
+                        <h3 class="text-xl font-bold text-white">BS Software Engineering</h3>
+                        <h4 class="text-slate-400 mb-4 font-medium">The Islamia University Of Bahawalpur</h4>
+                        <p class="text-slate-400 text-sm">
+                            Graduated with a focus on software development methodologies, algorithms, and system design.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-surface/30 relative overflow-hidden">
+        <!-- Glow effects -->
+        <div class="absolute right-0 bottom-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl -z-10"></div>
+        <div class="absolute left-0 top-0 w-96 h-96 bg-secondary/10 rounded-full blur-3xl -z-10"></div>
+
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-card rounded-2xl p-8 md:p-12 border border-slate-700/50 shadow-2xl reveal">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-bold text-white mb-2">Let's Work <span class="text-primary">Together</span></h2>
+                    <p class="text-slate-400">Have a project in mind? Send me a message.</p>
+                </div>
+
+                <form class="space-y-6" action="#" method="POST">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="relative">
+                            <input type="text" id="name" placeholder=" " class="block px-4 py-3 w-full text-white bg-dark/50 rounded-lg border border-slate-600 appearance-none focus:outline-none focus:ring-0 focus:border-primary peer" required />
+                            <label for="name" class="absolute text-sm text-slate-400 duration-300 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] bg-transparent px-2 peer-focus:px-2 peer-focus:text-primary peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 left-2">Name</label>
+                        </div>
+                        <div class="relative">
+                            <input type="email" id="email" placeholder=" " class="block px-4 py-3 w-full text-white bg-dark/50 rounded-lg border border-slate-600 appearance-none focus:outline-none focus:ring-0 focus:border-primary peer" required />
+                            <label for="email" class="absolute text-sm text-slate-400 duration-300 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] bg-transparent px-2 peer-focus:px-2 peer-focus:text-primary peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 left-2">Email</label>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <textarea id="message" rows="4" placeholder=" " class="block px-4 py-3 w-full text-white bg-dark/50 rounded-lg border border-slate-600 appearance-none focus:outline-none focus:ring-0 focus:border-primary peer" required></textarea>
+                        <label for="message" class="absolute text-sm text-slate-400 duration-300 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] bg-transparent px-2 peer-focus:px-2 peer-focus:text-primary peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-10 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 left-2">Message</label>
+                    </div>
+
+                    <div class="text-center">
+                        <button type="submit" class="w-full md:w-auto px-8 py-3 rounded-full bg-gradient-to-r from-primary to-secondary text-white font-bold hover:shadow-[0_0_20px_rgba(34,211,238,0.5)] transition duration-300 transform hover:-translate-y-1">
+                            Send Message
+                        </button>
+                    </div>
+                </form>
+
+                <div class="mt-12 pt-8 border-t border-slate-700 flex flex-col md:flex-row justify-between items-center gap-4 text-slate-400 text-sm">
+                    <div>
+                        <i class="fas fa-envelope mr-2 text-primary"></i> <a href="mailto:email@example.com" class="hover:text-white transition">fardeen.sultan07@gmail.com</a>
+                    </div>
+                    <div class="flex gap-6 text-xl">
+                        <a href="https://github.com/FardeenSultan" class="hover:text-white transition"><i class="fab fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/fardeen-sultan-b0b479308/" class="hover:text-blue-500 transition"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="hover:text-pink-500 transition"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark py-8 text-center text-slate-600 text-sm border-t border-slate-800">
+        <p>&copy; 2024 Fardeen Sultan. All Rights Reserved.</p>
+        <p class="mt-2 text-xs">Built with <span class="text-primary">Tailwind CSS</span></p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // 1. Scroll Animation Observer
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // 2. Project Filtering Logic
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projects = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-primary', 'text-dark');
+                    b.classList.add('bg-slate-800', 'text-slate-400');
+                });
+                // Add active class to clicked button
+                btn.classList.remove('bg-slate-800', 'text-slate-400');
+                btn.classList.add('bg-primary', 'text-dark');
+
+                const filterValue = btn.getAttribute('data-filter');
+
+                projects.forEach(project => {
+                    const category = project.getAttribute('data-category');
+                    if (filterValue === 'all' || category.includes(filterValue)) {
+                        project.style.display = 'block';
+                        setTimeout(() => project.classList.add('active'), 50); // Re-trigger fade
+                    } else {
+                        project.style.display = 'none';
+                        project.classList.remove('active');
+                    }
+                });
+            });
+        });
+
+        // 3. Navbar Glass Effect on Scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-lg');
+                nav.classList.replace('bg-opacity-0', 'bg-opacity-80'); 
+            } else {
+                nav.classList.remove('shadow-lg');
+            }
+        });
+    </script>
+</body>
+</html>
