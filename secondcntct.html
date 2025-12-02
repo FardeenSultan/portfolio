@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="output.css">
+  <title>Contact Us</title>
+</head>
+
+<body class="bg-gray-100 flex justify-center items-center min-h-screen">
+
+  <div class="bg-white p-8 rounded-xl shadow-lg w-full max-w-md">
+    <h2 class="text-2xl font-bold text-center mb-6">Contact Us</h2>
+
+    <form id="contactForm" class="space-y-4">
+
+      <!-- Name -->
+      <div>
+        <label class="block font-semibold mb-1">Name</label>
+        <input id="name" type="text" class="w-full p-3 border rounded-lg" required>
+      </div>
+
+      <!-- Email -->
+      <div>
+        <label class="block font-semibold mb-1">Email</label>
+        <input id="email" type="email" class="w-full p-3 border rounded-lg" required>
+      </div>
+
+      <!-- Password -->
+      <div>
+        <label class="block font-semibold mb-1">Password</label>
+        <div class="relative">
+          <input id="password" type="password" class="w-full p-3 border rounded-lg" required>
+          
+          <!-- Show/Hide Button -->
+          <button type="button" id="togglePass"
+            class="absolute right-3 top-3 text-blue-600 text-sm font-semibold">
+            Show
+          </button>
+        </div>
+      </div>
+
+      <!-- Error Message -->
+      <p id="errorMsg" class="text-red-500 text-sm hidden">Password must be ALL UPPERCASE!</p>
+
+      <!-- Submit Button -->
+      <button type="submit"
+        class="w-full bg-blue-600 text-white p-3 rounded-lg font-semibold hover:bg-blue-700">
+        Submit
+      </button>
+
+    </form>
+
+    <!-- Success Message -->
+    <p id="successMsg" class="text-green-600 text-center mt-4 hidden font-semibold">
+      Form Submitted Successfully!
+    </p>
+
+  </div>
+
+  <script>
+    const form = document.getElementById("contactForm");
+    const password = document.getElementById("password");
+    const errorMsg = document.getElementById("errorMsg");
+    const successMsg = document.getElementById("successMsg");
+    const togglePass = document.getElementById("togglePass");
+
+    // Show / Hide Password
+    togglePass.addEventListener("click", () => {
+      if (password.type === "password") {
+        password.type = "text";
+        togglePass.textContent = "Hide";
+      } else {
+        password.type = "password";
+        togglePass.textContent = "Show";
+      }
+    });
+
+    // Submit Validation
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      if (password.value === password.value.toUpperCase()) {
+        errorMsg.classList.add("hidden");
+        successMsg.classList.remove("hidden");
+      } else {
+        successMsg.classList.add("hidden");
+        errorMsg.classList.remove("hidden");
+      }
+    });
+  </script>
+
+</body>
+</html>
